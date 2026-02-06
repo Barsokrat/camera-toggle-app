@@ -1,0 +1,36 @@
+#!/bin/bash
+# Post-installation script for Camera Toggle
+# Configures sudo permissions for camera processes
+
+set -e
+
+echo "Configuring Camera Toggle permissions..."
+
+# Get current user (the one who ran the installer)
+CURRENT_USER="${USER}"
+
+# If running as root during installation, get the actual user
+if [ "$CURRENT_USER" == "root" ]; then
+    CURRENT_USER=$(stat -f "%Su" /dev/console)
+fi
+
+echo "Setting up sudo permissions for user: $CURRENT_USER"
+
+# Create sudoers file for camera toggle
+cat > /etc/sudoers.d/camera-toggle << EOF
+$CURRENT_USER ALL=(ALL) NOPASSWD: /usr/bin/killall appleh13camerad
+$CURRENT_USER ALL=(ALL) NOPASSWD: /usr/bin/killall cameracaptured
+EOF
+
+# Set correct permissions
+chmod 440 /etc/sudoers.d/camera-toggle
+
+echo "Camera Toggle installation complete!"
+echo ""
+echo "Next steps:"
+echo "1. Open System Settings → Privacy & Security → Full Disk Access"
+echo "2. Add 'Camera Toggle' app to Full Disk Access"
+echo "3. Launch Camera Toggle from Applications"
+echo ""
+
+exit 0

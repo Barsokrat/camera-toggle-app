@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Camera Toggle</title>
+    <background file="background.png" scaling="proportional" alignment="center"/>
+    <welcome file="welcome.html"/>
+    <license file="license.txt"/>
+    <conclusion file="conclusion.html"/>
+
+    <options customize="never" require-scripts="true" rootVolumeOnly="true"/>
+
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.victorboro.cameratoggle"/>
+        </line>
+    </choices-outline>
+
+    <choice id="default"/>
+
+    <choice id="com.victorboro.cameratoggle" visible="false">
+        <pkg-ref id="com.victorboro.cameratoggle"/>
+    </choice>
+
+    <pkg-ref id="com.victorboro.cameratoggle" version="1.0.0" onConclusion="none">
+        Camera Toggle Component.pkg
+    </pkg-ref>
+</installer-gui-script>
